@@ -1,0 +1,25 @@
+{
+  "welcome_groups": {
+    "type": "list",
+    "description": "发送欢迎语的群",
+    "hint": "填写规范群会话 ID，如 qq_official_test:GroupMessage:GROUP_OPENID",
+    "default": []
+  },
+  "verify_groups": {
+    "type": "list",
+    "description": "开启入群验证的群",
+    "hint": "填写规范群会话 ID，如 qq_official_test:GroupMessage:GROUP_OPENID",
+    "default": []
+  },
+  "welcome_text": {
+    "type": "text",
+    "description": "全局欢迎语",
+    "default": "欢迎入群~"
+  },
+  "verify_mute_seconds": {
+    "type": "int",
+    "description": "未通过验证的禁言秒数",
+    "hint": "默认和上限均为 2592000 秒（30 天），填 0 表示不禁言。",
+    "default": 2592000
+  }
+}

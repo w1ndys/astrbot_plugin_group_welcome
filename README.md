@@ -7,10 +7,14 @@ AstrBot 插件：群入群验证与欢迎语。用中文交流。
 
 ## 当前状态
 
-本仓库当前只有包骨架，**还不是可安装的 AstrBot 插件**：
+本仓库已可安装，当前已完成并验收 W1：QQ 官方 WebSocket 群的数学题按钮验证闭环。
 
-- 已有：根包 `__init__.py`、`entity/`、`data/`、`business/`、`tests/` 包入口、`pyproject.toml`（ruff 配置）、空 `requirements.txt`。
-- 未建：`main.py`、`metadata.yaml`、`_conf_schema.json`、数据库与业务代码、控制台页面。这些按任务清单后续补齐。
+- 配置 `verify_groups` 和 `welcome_groups` 时填写规范群会话 ID，例如 `qq_official_test:GroupMessage:GROUP_OPENID`；插件会从事件原始群 ID 重新构造该 ID，不要求关闭 AstrBot 的 `unique_session`。
+- 入群后发送带三个回调按钮的 Markdown 加减题，发送成功后按 `verify_mute_seconds` 禁言。
+- 只有题目对应的成员答对才解禁并关闭 pending，随后按欢迎配置发送群内欢迎语；错误点击、其他成员和旧题点击均静默忽略。
+- 提醒、自动移出、OneBot、管理页、本群欢迎语覆盖和群名映射尚未实现。
+
+QQ 官方宿主必须已经支持群成员加入/退出 WebSocket 事件，并允许插件使用 QQ 官方消息和群成员管理接口。当前宿主补丁见 PR #12014；仅查看 AstrBot 版本号不能证明已包含该补丁。
 
 ## 依赖
 

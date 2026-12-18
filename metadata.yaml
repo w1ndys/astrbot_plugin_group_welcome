@@ -1,0 +1,12 @@
+name: astrbot_plugin_group_welcome
+display_name: 入群欢迎与验证
+short_desc: QQ 官方群数学题按钮验证与通过后欢迎
+desc: |
+  成员入群后发送带三个按钮的数学题并禁言；答对后解禁并欢迎。
+  当前版本仅支持 AstrBot 的 QQ 官方 WebSocket 适配器。
+version: 0.1.0
+author: w1ndys
+repo: https://github.com/w1ndys/astrbot_plugin_group_welcome
+astrbot_version: ">=4.30.5"
+support_platforms:
+  - qq_official
